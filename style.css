@@ -10,6 +10,7 @@
   --accent: #ff7a66;
   --accent-light: #ff9686;
   --on-accent: #2a0d08;
+  --home-top: 19vh; /* space above the title on the first page */
 }
 
 /* Basics */
@@ -58,7 +59,7 @@ button {
 }
 
 .home .search-container {
-  padding-top: 19vh;
+  padding-top: var(--home-top);
 }
 
 h1 {
@@ -143,7 +144,7 @@ h1 {
 }
 
 .cogwheel-button i {
-  transition: transform 1s ease;
+  transition: transform 0.3s ease;
 }
 
 .cogwheel-button:hover i {
@@ -411,18 +412,18 @@ main {
   font-weight: 600;
   white-space: nowrap;
   user-select: none;
-  -webkit-mask-image: radial-gradient(560px 300px at 50% 42%, transparent 55%, #000);
-  mask-image: radial-gradient(560px 300px at 50% 42%, transparent 55%, #000);
+  -webkit-mask-image: radial-gradient(640px 340px at 50% calc(var(--home-top) + 130px), transparent 60%, #000);
+  mask-image: radial-gradient(640px 340px at 50% calc(var(--home-top) + 130px), transparent 60%, #000);
 }
 
 .wall div:nth-child(even) {
   margin-left: -160px;
 }
 
-/* Phones: the settings push the page down instead of covering it */
-@media (max-width: 640px) {
-  .home .search-container {
-    padding-top: 8vh;
+/* Phones, upright or sideways: the settings push the page down instead of covering it */
+@media (max-width: 640px), (max-height: 520px) {
+  :root {
+    --home-top: 8vh;
   }
 
   .menu {
@@ -437,6 +438,44 @@ main {
 
   .to-form {
     margin-left: 0;
+  }
+}
+
+/* Very narrow phones: leave more room to type */
+@media (max-width: 380px) {
+  .search-row {
+    padding-left: 14px;
+  }
+
+  .search-row .main-button {
+    padding: 0 14px;
+  }
+
+  .home h1 {
+    font-size: 30px;
+  }
+}
+
+/* Very large screens: make everything bigger, so it doesn't look tiny */
+@media (min-width: 2200px) and (min-height: 1100px) {
+  body {
+    zoom: 1.35;
+    min-height: calc(100vh / 1.35);
+  }
+
+  :root {
+    --home-top: 14vh;
+  }
+}
+
+@media (min-width: 3000px) and (min-height: 1600px) {
+  body {
+    zoom: 1.9;
+    min-height: calc(100vh / 1.9);
+  }
+
+  :root {
+    --home-top: 10vh;
   }
 }
 
