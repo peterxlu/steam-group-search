@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <title>Steam Group Search</title>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://d3js.org/d3.v4.min.js"></script>
   <script src="script.js"></script>
   <link rel="stylesheet" type="text/css" href="style.css">
@@ -10,89 +11,90 @@
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
-  <div class="container">
-    <div class="search-container">
-      <form class="search-form">
-        <input type="text" id="search-bar" placeholder="search query">
-        <div class="radio-buttons">
-          <label for="contains">
-            <input type="radio" id="contains" name="search-type" value="contains" checked>
-            contains query
-          </label>
-          <label for="strictly">
-            <input type="radio" id="strictly" name="search-type" value="strict">
-            strictly query
-          </label>
-        </div>
-        <div class="search-buttons">
-          <button type="button" id="searchbyname">search by name</button>
-          <button type="button" id="searchbytag">search by tag</button>
-        </div>
-        <div class="cogwheel-container">
-          <button class="cogwheel-button" id="cogwheel-button" type="button">
-            <i class="fa-solid fa-gear"></i>
-          </button>
-          <div class="menu" id="menu">
-            <form>
-              <div class="dropdown-row">
-                <div class="dropdown">
-                  <label for="language">language:</label>
-                  <select id="language" name="language">
-                    <option value="any">any</option>
-                    <option value="english">english</option>
-                    <option value="chinese">chinese</option>
-                    <option value="korean">korean</option>
-                    <option value="japanese">japanese</option>
-                    <option value="arabic">arabic</option>
-                    <option value="hindi">hindi</option>
-                    <option value="russian">russian</option>
-                    <option value="numbers">numbers</option>
-                  </select>
-                </div>
-                <div class="dropdown">
-                  <label for="length">length:</label>
-                  <select id="length" name="length">
-                    <option value="any">any</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                  </select>
-                </div>
-              </div>
-              <div class="date-row">
-                <div class="date-selection">
-                  <label for="start-date">start date:</label>
-                  <input type="date" id="start-date" name="start-date" min="2007-08-01">
-                </div>
-                <div class="date-selection">
-                  <label for="end-date">end date:</label>
-                  <input type="date" id="end-date" name="end-date" min="2007-08-01">
-                </div>
-              </div>
-              <div class="checkbox-row">
-                <div class="checkbox-container">
-                  <input type="checkbox" id="matching-checkbox">
-                  <label for="matching-checkbox">matching</label>
-                </div>
-              </div>
-              <button type="button" id="apply">apply</button>
-            </form>
-          </div>
-        </div>
-      </form>
-    </div>
-    <div id="results-container" class="results-container"></div>
-    <div id="pagination-container" class="pagination-container"></div>
-    <div id="to-container" class="to-container"></div>
+<body class="home">
+  <!-- Real group tags behind the first page -->
+  <div class="wall" aria-hidden="true">
+    <div>[VALVᴱ]&nbsp;&nbsp; S.V.1&nbsp;&nbsp; SEA&nbsp;&nbsp; Pfeffer&nbsp;&nbsp; PCGB&nbsp;&nbsp; n00bs¹º¹&nbsp;&nbsp; HLP&nbsp;&nbsp; DoDFi&nbsp;&nbsp; THEPOORS&nbsp;&nbsp; K1der&nbsp;&nbsp; UD&nbsp;&nbsp; .:JJ:.&nbsp;&nbsp; *=[MC]=*&nbsp;&nbsp; +Karma-&nbsp;&nbsp; MapCore&nbsp;&nbsp; Rllmuk&nbsp;&nbsp; csr&nbsp;&nbsp; 1337</div>
+    <div>K1der&nbsp;&nbsp; UD&nbsp;&nbsp; .:JJ:.&nbsp;&nbsp; *=[MC]=*&nbsp;&nbsp; +Karma-&nbsp;&nbsp; MapCore&nbsp;&nbsp; Rllmuk&nbsp;&nbsp; csr&nbsp;&nbsp; 1337&nbsp;&nbsp; CS IRC&nbsp;&nbsp; GSPB&nbsp;&nbsp; SPUF&nbsp;&nbsp; skyworld&nbsp;&nbsp; 1up&nbsp;&nbsp; DEFCON&nbsp;&nbsp; ESL&nbsp;&nbsp; [TF2]&nbsp;&nbsp; HUNCSSCENE</div>
+    <div>CS IRC&nbsp;&nbsp; GSPB&nbsp;&nbsp; SPUF&nbsp;&nbsp; skyworld&nbsp;&nbsp; 1up&nbsp;&nbsp; DEFCON&nbsp;&nbsp; ESL&nbsp;&nbsp; [TF2]&nbsp;&nbsp; HUNCSSCENE&nbsp;&nbsp; cs&nbsp;&nbsp; Cake&nbsp;&nbsp; CSFI&nbsp;&nbsp; tfc&nbsp;&nbsp; tf2&nbsp;&nbsp; portal&nbsp;&nbsp; cstrike&nbsp;&nbsp; CSJAPAN&nbsp;&nbsp; [CA]</div>
+    <div>cs&nbsp;&nbsp; Cake&nbsp;&nbsp; CSFI&nbsp;&nbsp; tfc&nbsp;&nbsp; tf2&nbsp;&nbsp; portal&nbsp;&nbsp; cstrike&nbsp;&nbsp; CSJAPAN&nbsp;&nbsp; [CA]&nbsp;&nbsp; real&nbsp;&nbsp; C.S.A.&nbsp;&nbsp; .csNw&nbsp;&nbsp; cswa&nbsp;&nbsp; cs.de&nbsp;&nbsp; CS:S&nbsp;&nbsp; CssP&nbsp;&nbsp; CShock&nbsp;&nbsp; [TFCF]</div>
+    <div>real&nbsp;&nbsp; C.S.A.&nbsp;&nbsp; .csNw&nbsp;&nbsp; cswa&nbsp;&nbsp; cs.de&nbsp;&nbsp; CS:S&nbsp;&nbsp; CssP&nbsp;&nbsp; CShock&nbsp;&nbsp; [TFCF]&nbsp;&nbsp; cstrike&nbsp;&nbsp; CS1_6&nbsp;&nbsp; cstrike&nbsp;&nbsp; Keller&nbsp;&nbsp; UCF&nbsp;&nbsp; TcScA&nbsp;&nbsp; cm2&nbsp;&nbsp; Meik&nbsp;&nbsp; CS:S</div>
+    <div>cstrike&nbsp;&nbsp; CS1_6&nbsp;&nbsp; cstrike&nbsp;&nbsp; Keller&nbsp;&nbsp; UCF&nbsp;&nbsp; TcScA&nbsp;&nbsp; cm2&nbsp;&nbsp; Meik&nbsp;&nbsp; CS:S&nbsp;&nbsp; 1.5 :)&nbsp;&nbsp; CS2D&nbsp;&nbsp; CSG&nbsp;&nbsp; CSSG&nbsp;&nbsp; CSR&nbsp;&nbsp; cssource&nbsp;&nbsp; PcK&nbsp;&nbsp; CS Br&nbsp;&nbsp; CssK</div>
+    <div>1.5 :)&nbsp;&nbsp; CS2D&nbsp;&nbsp; CSG&nbsp;&nbsp; CSSG&nbsp;&nbsp; CSR&nbsp;&nbsp; cssource&nbsp;&nbsp; PcK&nbsp;&nbsp; CS Br&nbsp;&nbsp; CssK&nbsp;&nbsp; CSSFighter&nbsp;&nbsp; UBCS&nbsp;&nbsp; HSCSS&nbsp;&nbsp; C/S/E&nbsp;&nbsp; PP&nbsp;&nbsp; CS.de&nbsp;&nbsp; FCMidi&nbsp;&nbsp; ACSSL&nbsp;&nbsp; CSCZ</div>
+    <div>CSSFighter&nbsp;&nbsp; UBCS&nbsp;&nbsp; HSCSS&nbsp;&nbsp; C/S/E&nbsp;&nbsp; PP&nbsp;&nbsp; CS.de&nbsp;&nbsp; FCMidi&nbsp;&nbsp; ACSSL&nbsp;&nbsp; CSCZ&nbsp;&nbsp; CL&nbsp;&nbsp; CSS GG&nbsp;&nbsp; JCR&nbsp;&nbsp; CSF&nbsp;&nbsp; CSBrasil&nbsp;&nbsp; CS1.6&nbsp;&nbsp; CS : CZ&nbsp;&nbsp; RCSCSS&nbsp;&nbsp; TF2</div>
+    <div>CL&nbsp;&nbsp; CSS GG&nbsp;&nbsp; JCR&nbsp;&nbsp; CSF&nbsp;&nbsp; CSBrasil&nbsp;&nbsp; CS1.6&nbsp;&nbsp; CS : CZ&nbsp;&nbsp; RCSCSS&nbsp;&nbsp; TF2&nbsp;&nbsp; Metal&nbsp;&nbsp; T.C.A.F&nbsp;&nbsp; FletchXD&nbsp;&nbsp; CC&nbsp;&nbsp; locumelo&nbsp;&nbsp; CSSMC&nbsp;&nbsp; CM&nbsp;&nbsp; FLD.css&nbsp;&nbsp; CSSUSA</div>
+    <div>Metal&nbsp;&nbsp; T.C.A.F&nbsp;&nbsp; FletchXD&nbsp;&nbsp; CC&nbsp;&nbsp; locumelo&nbsp;&nbsp; CSSMC&nbsp;&nbsp; CM&nbsp;&nbsp; FLD.css&nbsp;&nbsp; CSSUSA&nbsp;&nbsp; FR CS:S&nbsp;&nbsp; &lt;EMP>&nbsp;&nbsp; NetWork&nbsp;&nbsp; !!!&nbsp;&nbsp; UK-TF&nbsp;&nbsp; PoC&nbsp;&nbsp; CcC&nbsp;&nbsp; ИбиС&nbsp;&nbsp; TF2F</div>
+    <div>FR CS:S&nbsp;&nbsp; &lt;EMP>&nbsp;&nbsp; NetWork&nbsp;&nbsp; !!!&nbsp;&nbsp; UK-TF&nbsp;&nbsp; PoC&nbsp;&nbsp; CcC&nbsp;&nbsp; ИбиС&nbsp;&nbsp; TF2F&nbsp;&nbsp; *[PG]*&nbsp;&nbsp; NAVI&nbsp;&nbsp; |PcS|&nbsp;&nbsp; [TWP]&nbsp;&nbsp; O.J&nbsp;&nbsp; 철형&nbsp;&nbsp; B.F.G&nbsp;&nbsp; CS(TW)&nbsp;&nbsp; rosupura</div>
   </div>
-  </div>
+  <header class="search-container">
+    <h1><button type="button" id="home-button">Steam Group Search</button></h1>
+    <p id="group-count" class="group-count">loading groups..</p>
+    <form class="search-form">
+      <div class="search-row">
+        <input type="text" id="search-bar" placeholder="Name or tag" aria-label="Search groups" autocomplete="off">
+        <button class="cogwheel-button" id="cogwheel-button" type="button" aria-label="Search settings" aria-expanded="false" aria-controls="menu">
+          <i class="fa-solid fa-gear"></i>
+          <span id="settings-count"></span>
+        </button>
+        <button type="submit" class="main-button">Search</button>
+      </div>
+      <div class="choices">
+        <div class="choice" role="radiogroup" aria-label="Search in">
+          <label><input type="radio" id="by-name" name="search-by" checked><span>Group name</span></label>
+          <label><input type="radio" id="by-tag" name="search-by"><span>Tag</span></label>
+        </div>
+        <div class="choice" role="radiogroup" aria-label="How to match">
+          <label><input type="radio" id="contains" name="search-type" checked><span>Contains</span></label>
+          <label><input type="radio" id="strictly" name="search-type"><span>Exact match</span></label>
+        </div>
+      </div>
+      <div class="menu" id="menu">
+        <label>Language
+          <select id="language">
+                <option value="any">Any</option>
+                <option value="english">English</option>
+                <option value="chinese">Chinese</option>
+                <option value="korean">Korean</option>
+                <option value="japanese">Japanese</option>
+                <option value="arabic">Arabic</option>
+                <option value="hindi">Hindi</option>
+                <option value="russian">Russian</option>
+                <option value="numbers">Numbers</option>
+          </select>
+        </label>
+        <label>Length
+          <select id="length">
+                <option value="any">Any</option>
+                <option value="1">1 character</option>
+                <option value="2">2 characters</option>
+                <option value="3">3 characters</option>
+                <option value="4">4 characters</option>
+                <option value="5">5 characters</option>
+                <option value="6">6 characters</option>
+                <option value="7">7 characters</option>
+                <option value="8">8 characters</option>
+          </select>
+        </label>
+        <label>Created after
+          <input type="date" id="start-date" min="2007-08-01">
+        </label>
+        <label>Created before
+          <input type="date" id="end-date" min="2007-08-01">
+        </label>
+        <div class="menu-bottom">
+          <label class="matching"><input type="checkbox" id="matching-checkbox">Name and tag are the same</label>
+          <button type="button" id="reset">Reset</button>
+          <button type="submit" id="apply" class="main-button">Apply</button>
+        </div>
+      </div>
+    </form>
+  </header>
+  <main>
+    <p id="summary" class="summary"></p>
+    <div id="results-container" class="results-container" aria-live="polite"></div>
+    <nav id="pagination-container" class="pagination-container" aria-label="Pages"></nav>
+  </main>
 </body>
 </html>
