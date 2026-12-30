@@ -1,12 +1,43 @@
   // Initializing variables
   var groupData;
+  var loadFailed = false;
+  var pendingSearch = null; // Search requested before the data finished loading
+  var lastSearch = filterByName; // Search that the Enter key repeats
 
   // Loading Data
   d3.csv("groups.csv", function(data) {
 
     // Store the loaded data in a variable
     groupData = data;
+    loadFailed = !data;
+    showLoadStatus();
+    if (pendingSearch) {
+      runSearch(pendingSearch);
+    }
   })
+
+  // Run a search now, or as soon as the data has loaded
+  function runSearch(search) {
+    lastSearch = search;
+    if (groupData) {
+      pendingSearch = null;
+      search();
+    } else {
+      pendingSearch = search;
+      showLoadStatus();
+    }
+  }
+
+  // Say whether the data is still loading, or failed to load
+  function showLoadStatus() {
+    var message = "";
+    if (loadFailed) {
+      message = "couldn't load the groups, try refreshing the page..";
+    } else if (!groupData) {
+      message = "loading groups..";
+    }
+    document.getElementById("results-container").textContent = message;
+  }
 
   // Defining languages
   var english = /[a-zA-Z]/;
@@ -62,7 +93,7 @@
       } else if (containsRadioButton && language !== "any") {
         return (group.Tag.toLowerCase().includes(query.toLowerCase()) && regex.test(group.Tag))
       } else {
-        return (group.Tag.toLowerCase() === query.toLowerCase())
+        return (group.Tag.toLowerCase() === query.toLowerCase() && (language === "any" || regex.test(group.Tag)))
       }
     });
     displayResults(filteredGroups);
@@ -82,7 +113,7 @@
       } else if (containsRadioButton && language !== "any") {
         return (group.Name.toLowerCase().includes(query.toLowerCase()) && regex.test(group.Name))
       } else {
-        return (group.Name.toLowerCase() === query.toLowerCase())
+        return (group.Name.toLowerCase() === query.toLowerCase() && (language === "any" || regex.test(group.Name)))
       }
     });
     displayResults(filteredGroups);
@@ -181,16 +212,16 @@
       var card = document.createElement("div");
       card.className = "result";
       var groupID = document.createElement("p");
-      groupID.innerHTML = "Group ID: " + currGroup["Group ID"];
+      groupID.textContent = "Group ID: " + currGroup["Group ID"];
       card.appendChild(groupID);
       var name = document.createElement("p");
-      name.innerHTML = "Name: " + currGroup["Name"];
+      name.textContent = "Name: " + currGroup["Name"];
       card.appendChild(name);
       var tag = document.createElement("p");
-      tag.innerHTML = "Tag: " + currGroup["Tag"];
+      tag.textContent = "Tag: " + currGroup["Tag"];
       card.appendChild(tag);
       var creationDate = document.createElement("p");
-      creationDate.innerHTML = "Creation Date: " + currGroup["Date"];
+      creationDate.textContent = "Creation Date: " + currGroup["Date"];
       card.appendChild(creationDate);
       var groupLink = document.createElement("a");
       groupLink.setAttribute('href', "https://steamcommunity.com/gid/" + currGroup["Group ID"])
@@ -386,6 +417,10 @@
 
     var menu = document.getElementById("menu");
 
+    if (!groupData) {
+      showLoadStatus();
+    }
+
     // Setting max date
     var maxDate = document.getElementById("end-date");
     maxDate.setAttribute("max", formattedCurrentDate)
@@ -403,15 +438,26 @@
       menu.classList.toggle("menu-active");
     });
 
+    // Enter key: apply the settings if typing in the menu, otherwise search
+    document.querySelector(".search-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (menu.contains(document.activeElement)) {
+        document.getElementById("apply").click();
+      } else {
+        menu.classList.remove("menu-active")
+        runSearch(lastSearch)
+      }
+    });
+
     // Search by name button
     document.getElementById("searchbyname").addEventListener("click", function() {
       menu.classList.remove("menu-active")
-      filterByName()
+      runSearch(filterByName)
     });
 
     // Search by tag button
     document.getElementById("searchbytag").addEventListener("click", function() {
       menu.classList.remove("menu-active")
-      filterByTag()
+      runSearch(filterByTag)
     });
   }
