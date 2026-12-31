@@ -5,6 +5,7 @@ python scraper.py 1140135 1140556  recheck the "N/A" groups from the first ID to
 """
 import csv
 import os
+import re
 import sys
 import time
 
@@ -19,8 +20,11 @@ DELAY = 1
 # seconds to wait before each new try when Steam blocks a request or it fails
 RETRY_WAITS = [30, 60, 120, 300, 600]
 
-# what Steam's error page says when a group doesn't exist
-NO_GROUP = "No group could be retrieved for the given URL"
+# what Steam's error page says when a group doesn't exist or was taken down
+NO_GROUP = [
+    "There was an error retrieving information about the specified group",
+    "This group has been removed for violating the Steam Community Rules",
+]
 
 NOT_FOUND = ["N/A", "N/A", "N/A"]
 
@@ -49,7 +53,7 @@ def read_page(status, html):
     error = soup.find('div', attrs={"class": "error_ctn"})
     if error:
         message = " ".join(error.text.split())
-        if NO_GROUP in message:
+        if any(text in message for text in NO_GROUP):
             return NOT_FOUND
         raise TryAgain("Steam's error page says: " + message[:200])
 
@@ -66,7 +70,11 @@ def read_page(status, html):
         title = soup.find('title')
         raise TryAgain("not a group page, its title is: " + (title.text.strip() if title else "(none)"))
 
-    return [name.text.strip().split("\t", 1)[0], tag.text, date.text]
+    # Steam writes "October 10, 2009" for visitors from some countries,
+    # the file always uses "10 October, 2009"
+    day = re.sub(r"^(\w+) (\d+), (\d+)$", r"\2 \1, \3", date.text.strip())
+
+    return [name.text.strip().split("\t", 1)[0], tag.text, day]
 
 
 def get_group(i):
